@@ -1,0 +1,41 @@
+import { z } from "zod";
+
+export const vehicleSchema = z.object({
+  referenceNumber: z.string().trim().min(2).max(50),
+  brand: z.string().trim().min(1).max(100),
+  model: z.string().trim().min(1).max(100),
+  version: z.string().trim().max(100).optional().or(z.literal("")),
+  description: z.string().trim().min(10).max(20000),
+  price: z.coerce.number().nonnegative(),
+  currency: z.string().trim().length(3).default("EUR"),
+  year: z.coerce.number().int().min(1900).max(2100),
+  mileageKm: z.coerce.number().int().nonnegative(),
+  energyType: z.enum(["petrol", "diesel", "electric", "hybrid", "plugin_hybrid", "hydrogen", "other"]),
+  transmission: z.enum(["manual", "automatic", "semi_automatic", "cvt"]),
+  engineCapacityCc: z.coerce.number().int().nonnegative().optional(),
+  horsepower: z.coerce.number().int().nonnegative().optional(),
+  gearbox: z.string().trim().max(100).optional().or(z.literal("")),
+  bodyType: z.enum(["sedan", "suv", "coupe", "convertible", "wagon", "hatchback", "pickup", "van", "bus", "other"]),
+  exteriorColor: z.string().trim().max(100).optional().or(z.literal("")),
+  interiorColor: z.string().trim().max(100).optional().or(z.literal("")),
+  doors: z.coerce.number().int().min(2).max(8).optional(),
+  seats: z.coerce.number().int().min(1).max(20).optional(),
+  condition: z.enum(["new", "used", "certified", "damaged"]),
+  registrationDate: z.string().datetime().optional().or(z.literal("")),
+  features: z.array(z.string().trim().min(1).max(200)).default([]),
+  images: z.array(z.object({
+    url: z.url(),
+    secureUrl: z.url(),
+    publicId: z.string().trim().min(1),
+    width: z.number().int().positive().optional(),
+    height: z.number().int().positive().optional(),
+    format: z.string().trim().optional(),
+    alt: z.string().trim().max(200).optional(),
+    position: z.number().int().nonnegative(),
+  })).default([]),
+  featured: z.boolean().default(false),
+  published: z.boolean().default(false),
+  availability: z.enum(["available", "reserved", "sold", "unavailable"]).default("available"),
+});
+
+export type VehicleInput = z.infer<typeof vehicleSchema>;
