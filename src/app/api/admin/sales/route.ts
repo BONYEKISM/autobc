@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { connectToDatabase } from "@/lib/db/mongodb";
 import { requirePermission } from "@/lib/auth/require-admin";
-import { Customer, Sale, Vehicle } from "@/models";
+import { Customer, Inquiry, Sale, Vehicle } from "@/models";
 
 const saleSchema = z.object({
   customerId: z.string().min(24),
   vehicleId: z.string().min(24),
+  inquiryId: z.string().min(24).optional(),
   status: z.enum(["draft", "confirmed", "cancelled", "completed"]).default("draft"),
   vehiclePrice: z.coerce.number().nonnegative(),
   discountAmount: z.coerce.number().nonnegative().default(0),
@@ -67,6 +68,10 @@ export async function POST(request: NextRequest) {
     await Vehicle.findByIdAndUpdate(vehicle._id, {
       $set: { availability: "sold" },
     });
+  }
+
+  if (parsed.data.inquiryId && (parsed.data.status === "confirmed" || parsed.data.status === "completed")) {
+    await Inquiry.findByIdAndUpdate(parsed.data.inquiryId, { $set: { status: "won" } });
   }
 
   return NextResponse.json({ id: String(sale._id), saleNumber }, { status: 201 });

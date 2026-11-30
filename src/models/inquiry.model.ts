@@ -17,7 +17,7 @@ const inquirySchema = new Schema(
     },
     status: {
       type: String,
-      enum: ["new", "contacted", "qualified", "closed", "spam"],
+      enum: ["new", "contacted", "qualified", "won", "lost", "closed", "spam"],
       default: "new",
       index: true,
     },

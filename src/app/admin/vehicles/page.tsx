@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { Plus, Search } from "lucide-react";
 import { connectToDatabase } from "@/lib/db/mongodb";
 import { Vehicle } from "@/models";
@@ -13,6 +14,7 @@ export default function AdminVehiclesPage() {
 }
 
 async function AdminVehiclesContent() {
+  await connection();
   let vehicles: Array<{
     _id: unknown;
     brand: string;

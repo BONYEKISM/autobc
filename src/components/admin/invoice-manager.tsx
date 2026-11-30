@@ -6,11 +6,12 @@ import { Download, LoaderCircle } from "lucide-react";
 type Sale = { _id: string; saleNumber: string; vehicle?: { brand: string; model: string }; customer?: { name: string } };
 type Invoice = { _id: string; invoiceNumber: string; status: string; totalAmount: number; paidAmount: number; currency: string; customer?: { name: string } };
 
-export function InvoiceManager() {
+export function InvoiceManager({ initialSaleId = "" }: { initialSaleId?: string }) {
   const [sales, setSales] = useState<Sale[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [saleId, setSaleId] = useState(initialSaleId);
 
   async function load() {
     const [invoiceResponse, saleResponse] = await Promise.all([
@@ -63,7 +64,7 @@ export function InvoiceManager() {
       <form onSubmit={create} className="h-fit rounded-[1.25rem] border border-border bg-surface p-5">
         <h2 className="font-semibold">Créer à partir d&apos;une vente</h2>
         <label className="mt-5 block text-sm font-medium">Vente
-          <select name="saleId" required className="mt-2 h-11 w-full rounded-xl border border-border bg-background px-3">
+          <select name="saleId" value={saleId} onChange={(event) => setSaleId(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-border bg-background px-3">
             <option value="">Sélectionner une vente</option>
             {sales.map((sale) => <option key={sale._id} value={sale._id}>{sale.saleNumber}</option>)}
           </select>

@@ -1,5 +1,6 @@
 import { isValidObjectId } from "mongoose";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { connectToDatabase } from "@/lib/db/mongodb";
 import { Vehicle } from "@/models";
@@ -22,6 +23,7 @@ async function EditVehicleContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const { id } = await params;
   if (!isValidObjectId(id)) notFound();
 

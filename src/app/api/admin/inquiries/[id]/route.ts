@@ -6,7 +6,7 @@ import { requirePermission } from "@/lib/auth/require-admin";
 import { Inquiry } from "@/models";
 
 const updateSchema = z.object({
-  status: z.enum(["new", "contacted", "qualified", "closed", "spam"]).optional(),
+  status: z.enum(["new", "contacted", "qualified", "won", "lost", "closed", "spam"]).optional(),
   assignedTo: z.string().optional(),
   internalNotes: z.string().max(5000).optional(),
   followUpAt: z.string().datetime().optional().or(z.literal("")),
