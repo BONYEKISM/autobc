@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
+import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 
 const address = "AUTO BC, 32 Avenue Lebon, 93370 Montfermeil, France";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <SiteHeader />
       <main className="min-h-screen bg-background">
         <section className="relative overflow-hidden bg-hero px-5 pb-16 pt-32 text-white sm:px-8 sm:pb-20 sm:pt-40">
           <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border-[40px] border-white/5" />
