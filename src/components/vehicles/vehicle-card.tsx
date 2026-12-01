@@ -14,7 +14,7 @@ type VehicleCardProps = {
     energyType: string;
     price: number;
     currency: string;
-    images?: Array<{ url: string; alt?: string }>;
+    images?: Array<{ secureUrl: string; alt?: string }>;
   };
 };
 
@@ -32,7 +32,7 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
         <div className="relative aspect-[16/10] overflow-hidden bg-zinc-200">
           {image ? (
             <Image
-              src={image.url}
+              src={image.secureUrl}
               alt={image.alt || `${vehicle.brand} ${vehicle.model}`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

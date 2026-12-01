@@ -62,7 +62,7 @@ export function VehicleGallery({
         if (!response.ok) throw new Error("Une ou plusieurs images n'ont pas pu être téléversées.");
         const result = await response.json();
         uploaded.push({
-          url: result.url,
+          url: result.secure_url,
           secureUrl: result.secure_url,
           publicId: result.public_id,
           width: result.width,

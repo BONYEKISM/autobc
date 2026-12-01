@@ -75,7 +75,7 @@ async function VehicleDetailContent({
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(320px,.75fr)]">
           <div className="relative aspect-16/10 overflow-hidden rounded-3xl bg-zinc-200">
             {vehicle.images?.[0] ? (
-              <Image src={vehicle.images[0].url} alt={vehicle.images[0].alt || `${vehicle.brand} ${vehicle.model}`} fill priority sizes="(max-width: 1024px) 100vw, 65vw" className="object-cover" />
+              <Image src={vehicle.images[0].secureUrl} alt={vehicle.images[0].alt || `${vehicle.brand} ${vehicle.model}`} fill priority sizes="(max-width: 1024px) 100vw, 65vw" className="object-cover" />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center text-muted">Aucun visuel disponible</div>
             )}
