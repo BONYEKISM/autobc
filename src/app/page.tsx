@@ -14,21 +14,10 @@ export const metadata = {
 };
 
 export default function Home() {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-hero" aria-busy="true" />}>
-      <HomeContent />
-    </Suspense>
-  );
+  return <HomeContent />;
 }
 
-async function HomeContent() {
-  await connection();
-  const featuredPromise = getPublicVehicles({ limit: 6 }).catch(() => ({
-    vehicles: [],
-    pagination: { page: 1, limit: 6, total: 0, pages: 1 },
-  }));
-  const { vehicles } = await featuredPromise;
-
+function HomeContent() {
   return (
     <>
       <SiteHeader />
@@ -52,29 +41,9 @@ async function HomeContent() {
           </div>
         </section>
 
-        <section id="inventory" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-          <div className="mb-10 flex items-end justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Disponibles maintenant</p>
-              <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Véhicules à la une</h2>
-            </div>
-            <Link href="/inventory" className="hidden items-center gap-2 text-sm font-semibold sm:flex">
-              Tous les véhicules <ArrowRight size={16} />
-            </Link>
-          </div>
-          {vehicles.length ? (
-            <Reveal>
-              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {vehicles.map((vehicle) => <VehicleCard key={vehicle._id} vehicle={vehicle} />)}
-              </div>
-            </Reveal>
-          ) : (
-            <div className="rounded-3xl border border-dashed border-border bg-surface px-6 py-16 text-center">
-              <p className="font-semibold">Aucun véhicule publié pour le moment</p>
-              <p className="mt-2 text-sm text-muted">Les nouveaux véhicules apparaîtront ici après publication.</p>
-            </div>
-          )}
-        </section>
+        <Suspense fallback={<FeaturedVehiclesFallback />}>
+          <FeaturedVehicles />
+        </Suspense>
 
         <section id="services" className="bg-hero px-5 py-20 text-white sm:px-8 sm:py-28">
           <div className="mx-auto max-w-7xl">
@@ -110,5 +79,55 @@ async function HomeContent() {
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+async function FeaturedVehicles() {
+  await connection();
+  const { vehicles } = await getPublicVehicles({ limit: 6 }).catch(() => ({
+    vehicles: [],
+    pagination: { page: 1, limit: 6, total: 0, pages: 1 },
+  }));
+
+  return (
+    <section id="inventory" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <div className="mb-10 flex items-end justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Disponibles maintenant</p>
+          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Véhicules à la une</h2>
+        </div>
+        <Link href="/inventory" className="hidden items-center gap-2 text-sm font-semibold sm:flex">
+          Tous les véhicules <ArrowRight size={16} />
+        </Link>
+      </div>
+      {vehicles.length ? (
+        <Reveal>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {vehicles.map((vehicle) => <VehicleCard key={vehicle._id} vehicle={vehicle} />)}
+          </div>
+        </Reveal>
+      ) : (
+        <div className="rounded-3xl border border-dashed border-border bg-surface px-6 py-16 text-center">
+          <p className="font-semibold">Aucun véhicule publié pour le moment</p>
+          <p className="mt-2 text-sm text-muted">Les nouveaux véhicules apparaîtront ici après publication.</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function FeaturedVehiclesFallback() {
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28" aria-busy="true">
+      <div className="mb-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">Disponibles maintenant</p>
+        <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Véhicules à la une</h2>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 3 }, (_, index) => (
+          <div key={index} className="aspect-[16/10] animate-pulse rounded-3xl bg-surface" />
+        ))}
+      </div>
+    </section>
   );
 }

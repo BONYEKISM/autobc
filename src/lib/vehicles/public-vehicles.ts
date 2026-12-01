@@ -1,5 +1,8 @@
 import { connectToDatabase } from "@/lib/db/mongodb";
 import { Vehicle } from "@/models";
+import { cacheLife, cacheTag } from "next/cache";
+
+export const PUBLIC_VEHICLE_CACHE_TAG = "public-vehicles";
 
 export type VehicleFilters = {
   brand?: string;
@@ -61,6 +64,10 @@ export type PublicVehiclesResult = {
 };
 
 export async function getPublicVehicles(filters: VehicleFilters = {}): Promise<PublicVehiclesResult> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(PUBLIC_VEHICLE_CACHE_TAG);
+
   await connectToDatabase();
 
   const query: Record<string, unknown> = {
@@ -112,6 +119,10 @@ export async function getPublicVehicles(filters: VehicleFilters = {}): Promise<P
 }
 
 export async function getPublicVehicleBySlug(slug: string): Promise<PublicVehicle | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(PUBLIC_VEHICLE_CACHE_TAG);
+
   await connectToDatabase();
   const vehicle = await Vehicle.findOne({ slug, published: true }).lean();
   return vehicle ? JSON.parse(JSON.stringify(vehicle)) : null;

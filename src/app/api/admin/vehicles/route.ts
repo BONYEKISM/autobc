@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectToDatabase } from "@/lib/db/mongodb";
 import { requirePermission } from "@/lib/auth/require-admin";
 import { vehicleSchema } from "@/lib/validation/vehicle";
+import { PUBLIC_VEHICLE_CACHE_TAG } from "@/lib/vehicles/public-vehicles";
 import { Vehicle } from "@/models";
 
 function slugify(value: string) {
@@ -58,6 +60,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const vehicle = await Vehicle.create(data);
+    revalidateTag(PUBLIC_VEHICLE_CACHE_TAG, { expire: 0 });
     return NextResponse.json({ id: String(vehicle._id), slug: vehicle.slug }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && "code" in error && error.code === 11000) {

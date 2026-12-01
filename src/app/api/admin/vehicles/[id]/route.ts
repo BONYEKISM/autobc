@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { isValidObjectId } from "mongoose";
 import { connectToDatabase } from "@/lib/db/mongodb";
 import { requirePermission } from "@/lib/auth/require-admin";
 import { vehicleSchema } from "@/lib/validation/vehicle";
+import { PUBLIC_VEHICLE_CACHE_TAG } from "@/lib/vehicles/public-vehicles";
 import { Vehicle } from "@/models";
 
 export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
@@ -22,6 +24,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     { new: true, runValidators: true },
   );
   if (!vehicle) return NextResponse.json({ error: "Vehicle not found" }, { status: 404 });
+  revalidateTag(PUBLIC_VEHICLE_CACHE_TAG, { expire: 0 });
   return NextResponse.json({ id: String(vehicle._id) });
 }
 
@@ -35,5 +38,6 @@ export async function DELETE(_request: NextRequest, context: { params: Promise<{
   await connectToDatabase();
   const vehicle = await Vehicle.findByIdAndDelete(id);
   if (!vehicle) return NextResponse.json({ error: "Vehicle not found" }, { status: 404 });
+  revalidateTag(PUBLIC_VEHICLE_CACHE_TAG, { expire: 0 });
   return NextResponse.json({ success: true });
 }
