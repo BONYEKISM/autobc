@@ -37,7 +37,7 @@ async function HomeContent() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_24%,rgba(200,255,46,0.18),transparent_18%),radial-gradient(circle_at_70%_70%,rgba(255,255,255,0.09),transparent_28%)]" />
           <div className="absolute bottom-[-22%] right-[-12%] h-[48vw] max-h-155 w-[70vw] max-w-225 rotate-[-8deg] rounded-[50%] border-36 border-white/5.5" />
           <div className="relative mx-auto w-full max-w-7xl">
-            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.32em] text-accent">Véhicules sélectionnés · Livraison internationale</p>
+            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.32em] text-accent">Véhicules sélectionnés · Export international</p>
             <h1 className="max-w-4xl text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl lg:text-[92px]">
               Trouvez la voiture<br />faite pour vous.
             </h1>
@@ -79,7 +79,7 @@ async function HomeContent() {
         <section id="services" className="bg-hero px-5 py-20 text-white sm:px-8 sm:py-28">
           <div className="mx-auto max-w-7xl">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">Pourquoi AutoBC</p>
-            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">Une expérience d&apos;achat premium, partout dans le monde.</h2>
+            <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">Une marque de confiance et de qualité.</h2>
             <div className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/10 md:grid-cols-3">
               {[
                 { icon: ShieldCheck, title: "Véhicules vérifiés", text: "Spécifications claires, état détaillé et tarifs transparents." },

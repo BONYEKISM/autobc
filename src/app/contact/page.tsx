@@ -23,7 +23,7 @@ export default function ContactPage() {
           <div className="relative mx-auto max-w-7xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Parlons de votre projet</p>
             <h1 className="mt-5 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-7xl">
-              Votre prochain véhicule commence ici.
+              Votre prochaine voiture, où que vous soyez.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/65 sm:text-lg">
               Notre équipe vous accompagne dans votre recherche, votre achat et vos démarches d&apos;export.
