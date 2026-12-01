@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft, Gauge, Fuel, Cog, Calendar } from "lucide-react";
 import { getPublicVehicleBySlug, getPublicVehicles } from "@/lib/vehicles/public-vehicles";
 import { VehicleInquiryForm } from "@/components/vehicles/vehicle-inquiry-form";
@@ -28,10 +29,20 @@ export default function VehicleDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-background" aria-busy="true" />}>
-      <VehicleDetailContent params={params} />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <MetadataConnection />
+      </Suspense>
+      <Suspense fallback={<main className="min-h-screen bg-background" aria-busy="true" />}>
+        <VehicleDetailContent params={params} />
+      </Suspense>
+    </>
   );
+}
+
+async function MetadataConnection() {
+  await connection();
+  return null;
 }
 
 async function VehicleDetailContent({
@@ -40,6 +51,7 @@ async function VehicleDetailContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  await connection();
   const vehicle = await getPublicVehicleBySlug(slug);
   if (!vehicle) notFound();
 
