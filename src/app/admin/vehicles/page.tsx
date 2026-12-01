@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Plus, Search } from "lucide-react";
 import { connectToDatabase } from "@/lib/db/mongodb";
 import { Vehicle } from "@/models";
+import mongoose from "mongoose";
 
 export default function AdminVehiclesPage() {
   return (
@@ -14,6 +15,7 @@ export default function AdminVehiclesPage() {
 }
 
 async function AdminVehiclesContent() {
+
   await connection();
   let vehicles: Array<{
     _id: unknown;
@@ -29,6 +31,12 @@ async function AdminVehiclesContent() {
   let loadError = false;
   try {
     await connectToDatabase();
+    console.log("DATABASE DIAGNOSTIC:", {
+  host: mongoose.connection.host,
+  database: mongoose.connection.name,
+  collection: Vehicle.collection.name,
+  vehicleCount: await Vehicle.countDocuments({}),
+});
     vehicles = await Vehicle.find().sort({ createdAt: -1 }).limit(50).lean();
   } catch (error) {
     console.error("Failed to load admin vehicle inventory", error);
