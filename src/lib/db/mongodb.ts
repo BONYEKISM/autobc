@@ -25,11 +25,14 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     throw new Error("MONGODB_URI is not configured");
   }
 
-  if (!cache.promise) {
-    cache.promise = mongoose.connect(process.env.MONGODB_URI, {
-      bufferCommands: false,
-    });
-  }
+  
+if (!cache.promise) {
+  cache.promise = mongoose.connect(process.env.MONGODB_URI!, {
+    dbName: "test",
+    bufferCommands: false,
+  });
+}
+
 
   cache.connection = await cache.promise;
   return cache.connection;
