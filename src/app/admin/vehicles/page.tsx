@@ -26,11 +26,13 @@ async function AdminVehiclesContent() {
     currency: string;
     availability: string;
   }> = [];
+  let loadError = false;
   try {
     await connectToDatabase();
     vehicles = await Vehicle.find().sort({ createdAt: -1 }).limit(50).lean();
-  } catch {
-    vehicles = [];
+  } catch (error) {
+    console.error("Failed to load admin vehicle inventory", error);
+    loadError = true;
   }
 
   return (
@@ -47,7 +49,12 @@ async function AdminVehiclesContent() {
         </div>
 
         <div className="mt-8 overflow-hidden rounded-[1.25rem] border border-border bg-surface">
-          {vehicles.length ? (
+          {loadError ? (
+            <div role="alert" className="px-6 py-20 text-center">
+              <p className="font-semibold">Impossible de charger l&apos;inventaire des véhicules.</p>
+              <p className="mt-2 text-sm text-muted">Vérifiez la connexion à la base de données et consultez les logs serveur.</p>
+            </div>
+          ) : vehicles.length ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-border text-xs uppercase tracking-wider text-muted">

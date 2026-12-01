@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
-import { getPublicVehicles } from "@/lib/vehicles/public-vehicles";
+import { getPublicVehicles, type PublicVehiclesResult } from "@/lib/vehicles/public-vehicles";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -29,25 +29,32 @@ async function InventoryContent({
 }) {
   await connection();
   const params = await searchParams;
-  const data = await getPublicVehicles({
-    search: first(params.search),
-    brand: first(params.brand),
-    model: first(params.model),
-    minPrice: Number(first(params.minPrice)) || undefined,
-    maxPrice: Number(first(params.maxPrice)) || undefined,
-    year: Number(first(params.year)) || undefined,
-    mileageMax: Number(first(params.mileageMax)) || undefined,
-    energyType: first(params.energyType),
-    transmission: first(params.transmission),
-    condition: first(params.condition),
-    bodyType: first(params.bodyType),
-    availability: first(params.availability),
-    sort: first(params.sort),
-    page: Number(first(params.page)) || 1,
-  }).catch(() => ({
+  let data: PublicVehiclesResult = {
     vehicles: [],
     pagination: { page: 1, limit: 12, total: 0, pages: 1 },
-  }));
+  };
+  let loadError = false;
+  try {
+    data = await getPublicVehicles({
+      search: first(params.search),
+      brand: first(params.brand),
+      model: first(params.model),
+      minPrice: Number(first(params.minPrice)) || undefined,
+      maxPrice: Number(first(params.maxPrice)) || undefined,
+      year: Number(first(params.year)) || undefined,
+      mileageMax: Number(first(params.mileageMax)) || undefined,
+      energyType: first(params.energyType),
+      transmission: first(params.transmission),
+      condition: first(params.condition),
+      bodyType: first(params.bodyType),
+      availability: first(params.availability),
+      sort: first(params.sort),
+      page: Number(first(params.page)) || 1,
+    });
+  } catch (error) {
+    console.error("Failed to load vehicle inventory", error);
+    loadError = true;
+  }
 
   const pageUrl = (page: number) => {
     const next = new URLSearchParams();
@@ -97,10 +104,14 @@ async function InventoryContent({
         </form>
 
         <div className="mb-6 mt-8 flex items-center justify-between">
-          <p className="text-sm text-muted">{data.pagination.total} véhicules</p>
+          <p className="text-sm text-muted">{loadError ? "Inventaire indisponible" : `${data.pagination.total} véhicules`}</p>
         </div>
 
-        {data.vehicles.length ? (
+        {loadError ? (
+          <div role="alert" className="rounded-3xl border border-dashed border-border bg-surface px-6 py-20 text-center">
+            <p className="font-semibold">Impossible de charger les véhicules. Veuillez réessayer plus tard.</p>
+          </div>
+        ) : data.vehicles.length ? (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {data.vehicles.map((vehicle) => <VehicleCard key={vehicle._id} vehicle={vehicle} />)}
           </div>

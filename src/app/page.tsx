@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Globe2, ShieldCheck, Wrench } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
-import { getPublicVehicles } from "@/lib/vehicles/public-vehicles";
+import { getPublicVehicles, type PublicVehicle } from "@/lib/vehicles/public-vehicles";
 import { Reveal } from "@/components/motion/reveal";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -84,10 +84,14 @@ function HomeContent() {
 
 async function FeaturedVehicles() {
   await connection();
-  const { vehicles } = await getPublicVehicles({ limit: 6 }).catch(() => ({
-    vehicles: [],
-    pagination: { page: 1, limit: 6, total: 0, pages: 1 },
-  }));
+  let vehicles: PublicVehicle[] = [];
+  let loadError = false;
+  try {
+    ({ vehicles } = await getPublicVehicles({ limit: 6 }));
+  } catch (error) {
+    console.error("Failed to load featured vehicles", error);
+    loadError = true;
+  }
 
   return (
     <section id="inventory" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
@@ -100,7 +104,11 @@ async function FeaturedVehicles() {
           Tous les véhicules <ArrowRight size={16} />
         </Link>
       </div>
-      {vehicles.length ? (
+      {loadError ? (
+        <div role="alert" className="rounded-3xl border border-dashed border-border bg-surface px-6 py-16 text-center">
+          <p className="font-semibold">Les véhicules sont temporairement indisponibles.</p>
+        </div>
+      ) : vehicles.length ? (
         <Reveal>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {vehicles.map((vehicle) => <VehicleCard key={vehicle._id} vehicle={vehicle} />)}
