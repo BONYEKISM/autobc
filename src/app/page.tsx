@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Globe2, ShieldCheck, Wrench } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
@@ -23,6 +24,17 @@ function HomeContent() {
       <SiteHeader />
       <main>
         <section className="relative flex min-h-170 items-end overflow-hidden bg-hero px-5 pb-16 text-white sm:min-h-190 sm:px-8 sm:pb-20">
+          <div className="absolute inset-y-0 right-0 w-full opacity-55 sm:w-[58%] sm:opacity-100">
+            <Image
+              src="https://res.cloudinary.com/vjv0lh5b/image/upload/v1796013751/Blue_Car_Transporter_on_Wet_Autumn_Street.png"
+              alt="Camion transportant des véhicules sur une route d'automne"
+              fill
+              priority
+              sizes="(max-width: 640px) 100vw, 58vw"
+              className="object-cover object-[58%_center]"
+            />
+          </div>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,17,16,0.18)_0%,rgba(16,17,16,0.15)_38%,rgba(16,17,16,0.92)_100%),linear-gradient(90deg,rgba(16,17,16,0.98)_0%,rgba(16,17,16,0.72)_48%,rgba(16,17,16,0.08)_100%)] sm:bg-[linear-gradient(90deg,rgba(16,17,16,1)_0%,rgba(16,17,16,0.82)_38%,rgba(16,17,16,0.18)_72%,rgba(16,17,16,0.04)_100%)]" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_24%,rgba(200,255,46,0.18),transparent_18%),radial-gradient(circle_at_70%_70%,rgba(255,255,255,0.09),transparent_28%)]" />
           <div className="absolute bottom-[-22%] right-[-12%] h-[48vw] max-h-155 w-[70vw] max-w-225 rotate-[-8deg] rounded-[50%] border-36 border-white/5.5" />
           <div className="relative mx-auto w-full max-w-7xl">
